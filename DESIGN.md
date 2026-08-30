@@ -42,6 +42,18 @@ Confetti/cheers fire only when the robot passes an exam or graduates — earned,
 participation. Small dopamine ticks (pop, sparkle, count-up) are fine per correct
 micro-action. No autoplaying sound.
 
+## 6a. Read aloud (amended 2026-08-30)
+A kid at the young end of 8–12 may read too slowly to enjoy the lesson. A single
+switch, fixed bottom-right on every screen, reads the words out with the browser's
+own voice (Web Speech API — no dependency, no network, no backend).
+- Off by default, remembered in `rs:readaloud`. Hidden entirely where the browser
+  has no speech support.
+- What is spoken: dialogue lines as they are revealed, the NOW strip when the task
+  changes, exam reveals, and the graduation questions. Never anything else.
+- Speech follows the kid's own tap and can always be silenced by the switch, so
+  §6's "no autoplaying sound" still holds: nothing speaks until the switch is on.
+- A new line interrupts the previous one, and leaving a screen stops speech.
+
 ## 7. Kid-first ergonomics
 - Tap targets ≥ 48px. One short instruction line visible at a time.
 - Single-column layouts inside lessons; no side-by-side panels a kid must scan.
@@ -59,8 +71,8 @@ micro-action. No autoplaying sound.
   Email may only ever be asked of a GROWN-UP — never collect a kid's email
   (COPPA), and every email ask must have a skip path.
 - Runtime deps: react, react-dom, next. Nothing else without a written reason
-  here (GoatCounter is a script tag; EmailJS is called via plain fetch — no
-  new deps).
+  here (GoatCounter is a script tag; EmailJS is called via plain fetch,
+  read-aloud uses the browser's built-in Web Speech API — no new deps).
 - All state in localStorage, touched only inside effects/event handlers.
 - `src/lib/curriculum.ts` is the single source of truth for classes/vocab/parts.
 - `npm run build` must pass on every commit; one task per commit, imperative message.

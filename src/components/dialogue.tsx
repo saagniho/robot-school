@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useSayOnChange } from "@/components/read-aloud";
 
 /**
  * Game-style dialogue box (DESIGN.md §10). Shows one line at a time: string
@@ -9,6 +10,9 @@ import { useEffect, useState, type ReactNode } from "react";
  * the next one starts. Past lines stay stacked above, dimmed. The CTA
  * (children) appears only once the LAST line is fully out. No auto-advance
  * of any kind — typing is animation only, the kid sets the pace (§7).
+ *
+ * With read-aloud on, each line is spoken as it is revealed, so a kid who
+ * reads slowly hears the same line they are watching type out.
  *
  * NOTE for callers: all reveal state lives inside, so remount per screen —
  * pass key={stage} (or a sub-state key) to start a fresh conversation.
@@ -22,6 +26,8 @@ export function Dialogue({ lines, children }: { lines: ReactNode[]; children?: R
   const len = isStr ? line.length : 0;
   const typing = isStr && chars < len;
   const allDone = idx >= lines.length - 1 && !typing;
+
+  useSayOnChange(line, idx);
 
   useEffect(() => {
     setChars(0);

@@ -17,6 +17,7 @@ import Link from "next/link";
 import { StudentBot } from "@/components/student-bot";
 import { Dialogue } from "@/components/dialogue";
 import { NowStrip } from "@/components/now-strip";
+import { useSayOnChange } from "@/components/read-aloud";
 import { loadSchool, partsFor, setTeacherName } from "@/lib/progress";
 import { CLASSES } from "@/lib/curriculum";
 import { allClassesDone, QUESTIONS } from "@/lib/grad";
@@ -111,6 +112,11 @@ export function Graduation() {
   const doneCount = CLASSES.filter((c) => done.includes(c.slug)).length;
   const current = QUESTIONS[qIdx];
   const isLast = qIdx + 1 >= QUESTIONS.length;
+
+  // The quiz is the most reading on the site: say the whisper and the question
+  // together each time a new one comes up.
+  const askedAloud = stage === "quiz" && !revealed ? `${name} whispers: ${current.whisper} ${current.q}` : "";
+  useSayOnChange(askedAloud, askedAloud);
 
   function pick(displayIdx: number) {
     if (revealed) return;

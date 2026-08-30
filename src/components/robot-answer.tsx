@@ -1,3 +1,6 @@
+"use client";
+
+import { useSayOnChange } from "@/components/read-aloud";
 import { KIND_EMOJI, type FruitKind } from "@/lib/fruit";
 
 /**
@@ -5,6 +8,7 @@ import { KIND_EMOJI, type FruitKind } from "@/lib/fruit";
  * lands HUGE. Beat 2: ~0.45s later the verdict stamps over it — pure CSS
  * animation-delay, no timers, no state. When the guess is wrong the truth is
  * simply the other kind (fruit world has exactly two), so it is derived here.
+ * Read-aloud says the guess and the verdict together, in that order.
  */
 export function RobotAnswer({
   name,
@@ -16,6 +20,11 @@ export function RobotAnswer({
   correct: boolean;
 }) {
   const truth: FruitKind = correct ? guess : guess === "apple" ? "banana" : "apple";
+  const spoken = correct
+    ? `${name} says ${guess}. Correct!`
+    : `${name} says ${guess}. Wrong — it is really ${truth === "apple" ? "an" : "a"} ${truth}.`;
+  useSayOnChange(spoken, spoken);
+
   return (
     <div className="ans">
       <div className="ans-says">🤖 {name} says:</div>
