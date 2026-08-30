@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
 import { Analytics } from "@/components/analytics";
+import { ReadAloudProvider } from "@/components/read-aloud";
 import "./globals.css";
 
 const baloo = Baloo_2({ subsets: ["latin"], variable: "--font-baloo" });
@@ -18,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${baloo.variable} ${nunito.variable}`}>
       <body>
-        {children}
+        <ReadAloudProvider>{children}</ReadAloudProvider>
         <Analytics />
       </body>
     </html>
